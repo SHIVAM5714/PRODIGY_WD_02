@@ -1,0 +1,55 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Colorful Stopwatch</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="gradient-bg min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-lg mx-auto text-white rounded-2xl shadow-2xl p-6 md:p-8 glass-container">
+        
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl md:text-3xl font-bold tracking-wider">Stopwatch</h1>
+            <div class="w-3 h-3 bg-red-500 rounded-full animate-pulse opacity-0" id="recording-indicator"></div>
+        </div>
+
+        <div class="timer-blur-box rounded-xl p-4 mb-8">
+            <p id="timer-display" class="font-roboto-mono text-5xl md:text-7xl font-bold tracking-tighter text-center">
+                00:00:00<span class="text-3xl md:text-4xl text-gray-300">.000</span>
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-6">
+            <button id="start-pause-btn" class="py-3 px-4 rounded-lg text-lg font-semibold transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-opacity-50">Start</button>
+            <button id="reset-lap-btn" class="py-3 px-4 rounded-lg text-lg font-semibold transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-opacity-50" disabled>Reset</button>
+        </div>
+        
+        <div class="border-t border-white border-opacity-20 pt-4">
+            <div class="flex justify-between items-center mb-2">
+                <h2 class="text-xl font-semibold">Laps</h2>
+                <button id="export-btn" class="text-sm bg-gray-600 hover:bg-gray-500 px-3 py-1 rounded-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Export CSV</button>
+            </div>
+            <div id="laps-header" class="hidden flex justify-between items-center px-3 py-1 text-xs text-gray-300 font-semibold">
+                <span class="w-1/4">Lap</span>
+                <span class="w-1/2 text-center">Split</span>
+                <span class="w-1/2 text-right">Total</span>
+            </div>
+            <div id="laps-container" class="laps-container max-h-48 overflow-y-auto space-y-2 pr-2 mt-1">
+                <p id="no-laps-message" class="text-center text-gray-400 pt-4">No laps recorded yet.</p>
+            </div>
+            <p class="text-center text-xs text-gray-400 mt-4">Shortcuts: Space (Start/Pause), L (Lap), R (Reset)</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
